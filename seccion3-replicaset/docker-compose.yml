@@ -1,0 +1,40 @@
+services:
+  mongo1:
+    image: mongo:7.0
+    container_name: farma-mongo1
+    hostname: mongo1
+    command: ["mongod", "--replSet", "rsFarma", "--bind_ip_all", "--port", "27017"]
+    ports:
+      - "27021:27017"
+    volumes:
+      - .:/scripts:ro
+    networks:
+      - farma-rs-net
+
+  mongo2:
+    image: mongo:7.0
+    container_name: farma-mongo2
+    hostname: mongo2
+    command: ["mongod", "--replSet", "rsFarma", "--bind_ip_all", "--port", "27017"]
+    ports:
+      - "27022:27017"
+    volumes:
+      - .:/scripts:ro
+    networks:
+      - farma-rs-net
+
+  mongo3:
+    image: mongo:7.0
+    container_name: farma-mongo3
+    hostname: mongo3
+    command: ["mongod", "--replSet", "rsFarma", "--bind_ip_all", "--port", "27017"]
+    ports:
+      - "27023:27017"
+    volumes:
+      - .:/scripts:ro
+    networks:
+      - farma-rs-net
+
+networks:
+  farma-rs-net:
+    driver: bridge

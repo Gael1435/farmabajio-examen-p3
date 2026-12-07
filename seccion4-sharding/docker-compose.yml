@@ -1,0 +1,50 @@
+services:
+  configsvr:
+    image: mongo:7.0
+    container_name: farma-configsvr
+    hostname: configsvr
+    command: ["mongod", "--configsvr", "--replSet", "configReplSet", "--port", "27019", "--bind_ip_all"]
+    volumes:
+      - .:/scripts:ro
+    networks:
+      - farma-shard-net
+
+  shard1:
+    image: mongo:7.0
+    container_name: farma-shard1
+    hostname: shard1
+    command: ["mongod", "--shardsvr", "--replSet", "shard1ReplSet", "--port", "27018", "--bind_ip_all"]
+    volumes:
+      - .:/scripts:ro
+    networks:
+      - farma-shard-net
+
+  shard2:
+    image: mongo:7.0
+    container_name: farma-shard2
+    hostname: shard2
+    command: ["mongod", "--shardsvr", "--replSet", "shard2ReplSet", "--port", "27018", "--bind_ip_all"]
+    volumes:
+      - .:/scripts:ro
+    networks:
+      - farma-shard-net
+
+  mongos:
+    image: mongo:7.0
+    container_name: farma-mongos
+    hostname: mongos
+    depends_on:
+      - configsvr
+      - shard1
+      - shard2
+    command: ["mongos", "--configdb", "configReplSet/configsvr:27019", "--port", "27017", "--bind_ip_all"]
+    ports:
+      - "27030:27017"
+    volumes:
+      - .:/scripts:ro
+    networks:
+      - farma-shard-net
+
+networks:
+  farma-shard-net:
+    driver: bridge

@@ -1,0 +1,9 @@
+services:
+  mongo-farmabajio:
+    image: mongo:7.0
+    container_name: mongo-farmabajio
+    ports:
+      - "27017:27017"
+    volumes:
+      - .:/scripts:ro
+    restart: unless-stopped

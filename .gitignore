@@ -1,0 +1,5 @@
+# Datos temporales o volúmenes locales
+**/data/
+*.log
+.DS_Store
+Thumbs.db
